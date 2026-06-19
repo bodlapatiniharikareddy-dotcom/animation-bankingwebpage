@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Banking Sector</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* Header animation */
+        .header {
+            animation: slideDown 0.8s ease-out both;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-80px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Logo animation */
+        .sector img {
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        /* Navigation link animation */
+        .nav-list a {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-list a::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background-color: currentColor;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-list a:hover::after {
+            width: 100%;
+        }
+
+        /* Button animations */
+        .btn {
+            position: relative;
+            overflow: hidden;
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            transition: left 0.6s ease;
+        }
+
+        .btn:hover::before {
+            left: 120%;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        /* Hero animations */
+        .hero-content h1 {
+            animation: heroTitle 1s ease-out 0.2s both;
+        }
+
+        .hero-content p {
+            animation: heroText 1s ease-out 0.5s both;
+        }
+
+        .hero-content .learn-button {
+            animation: heroButton 1s ease-out 0.8s both;
+        }
+
+        @keyframes heroTitle {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heroText {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes heroButton {
+            from {
+                opacity: 0;
+                transform: translateY(35px) scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Scroll reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-70px);
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s ease;
+        }
+
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(70px);
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s ease;
+        }
+
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Card animations */
+        .type-card,
+        .trend-card {
+            transition:
+                transform 0.35s ease,
+                box-shadow 0.35s ease;
+        }
+
+        .type-card:hover,
+        .trend-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.16);
+        }
+
+        .type-card h3,
+        .trend-card h3 {
+            transition:
+                transform 0.3s ease,
+                color 0.3s ease;
+        }
+
+        .type-card:hover h3,
+        .trend-card:hover h3 {
+            transform: translateX(5px);
+        }
+
+        /* Staggered card animation delays */
+        .type-card:nth-child(1),
+        .trend-card:nth-child(1) {
+            transition-delay: 0.05s;
+        }
+
+        .type-card:nth-child(2),
+        .trend-card:nth-child(2) {
+            transition-delay: 0.15s;
+        }
+
+        .type-card:nth-child(3),
+        .trend-card:nth-child(3) {
+            transition-delay: 0.25s;
+        }
+
+        .type-card:nth-child(4),
+        .trend-card:nth-child(4) {
+            transition-delay: 0.35s;
+        }
+
+        /* Section title animation */
+        .section-title {
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 0;
+            height: 3px;
+            margin: 10px auto 0;
+            background-color: currentColor;
+            transition: width 0.8s ease 0.3s;
+        }
+
+        .section-title.active::after {
+            width: 70px;
+        }
+
+        /* Footer link animation */
+        .footer a {
+            transition:
+                color 0.3s ease,
+                padding-left 0.3s ease;
+        }
+
+        .footer-box li a:hover {
+            padding-left: 7px;
+        }
+
+        .footer-bottom {
+            animation: fadeIn 1s ease both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal,
+            .reveal-left,
+            .reveal-right {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header class="header" id="home">
+        <div class="container header-container">
+
+            <a href="#home" class="sector">
+                <img
+                    src="https://cdn-icons-png.flaticon.com/512/1995/1995574.png"
+                    alt="Banking Sector Logo"
+                >
+
+                <h2>Banking Sector</h2>
+            </a>
+
+            <nav class="navigation" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#news">News</a></li>
+                </ul>
+            </nav>
+
+            <a href="#contact" class="btn contact-button">
+                Get in Touch
+            </a>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <section class="hero" id="about">
+            <div class="container hero-content">
+
+                <h1>What is Banking?</h1>
+
+                <p>
+                    Banking is the business of accepting deposits, safeguarding
+                    money, providing loans, and offering financial services to
+                    individuals and organizations. Banks play a vital role in
+                    supporting economic growth and financial stability.
+                </p>
+
+                <a href="#services" class="btn learn-button">
+                    Learn More
+                </a>
+
+            </div>
+        </section>
+
+
+        <section class="types section-padding" id="services">
+            <div class="container">
+
+                <h2 class="section-title reveal">
+                    Types of Banking
+                </h2>
+
+                <div class="type-container">
+
+                    <article class="type-card reveal">
+                        <h3>Retail Banking</h3>
+
+                        <p>
+                            Provides banking services directly to individual
+                            customers.
+                        </p>
+                    </article>
+
+                    <article class="type-card reveal">
+                        <h3>Commercial Banking</h3>
+
+                        <p>
+                            Offers financial services and loans to businesses.
+                        </p>
+                    </article>
+
+                    <article class="type-card reveal">
+                        <h3>Investment Banking</h3>
+
+                        <p>
+                            Helps organizations raise capital and manage
+                            investments.
+                        </p>
+                    </article>
+
+                    <article class="type-card reveal">
+                        <h3>Digital Banking</h3>
+
+                        <p>
+                            Provides secure online and mobile banking services.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <section class="trends section-padding" id="projects">
+            <div class="container">
+
+                <h2 class="section-title reveal">
+                    Latest Banking Trends
+                </h2>
+
+                <div class="trend-container">
+
+                    <article class="trend-card reveal-left">
+                        <h3>AI Banking</h3>
+
+                        <p>
+                            Artificial Intelligence is improving customer
+                            support and fraud detection.
+                        </p>
+                    </article>
+
+                    <article class="trend-card reveal-right">
+                        <h3>Contactless Payments</h3>
+
+                        <p>
+                            Faster and more secure transactions using cards and
+                            mobile devices.
+                        </p>
+                    </article>
+
+                    <article class="trend-card reveal-left">
+                        <h3>Blockchain</h3>
+
+                        <p>
+                            Enhancing transparency and security in financial
+                            transactions.
+                        </p>
+                    </article>
+
+                    <article class="trend-card reveal-right">
+                        <h3>Cybersecurity</h3>
+
+                        <p>
+                            Advanced protection systems help secure customer
+                            information and banking data.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <section class="news section-padding" id="news">
+            <div class="container news-content reveal">
+
+                <h2 class="section-title">
+                    Banking News
+                </h2>
+
+                <p>
+                    Stay informed about digital banking, financial technology,
+                    security updates and the latest developments in the banking
+                    industry.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <footer class="footer" id="contact">
+
+        <div class="container footer-container">
+
+            <div class="footer-box reveal">
+                <h3>Banking Sector</h3>
+
+                <p>
+                    Banking solutions designed to help individuals and
+                    businesses manage their finances securely and efficiently.
+                </p>
+            </div>
+
+
+            <div class="footer-box reveal">
+                <h3>Quick Links</h3>
+
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#news">News</a></li>
+                </ul>
+            </div>
+
+
+            <div class="footer-box reveal">
+                <h3>Banking Services</h3>
+
+                <ul>
+                    <li>Savings Accounts</li>
+                    <li>Current Accounts</li>
+                    <li>Personal Loans</li>
+                    <li>Digital Banking</li>
+                    <li>Investment Plans</li>
+                </ul>
+            </div>
+
+
+            <div class="footer-box reveal">
+                <h3>Contact Information</h3>
+
+                <p>
+                    Email:
+                    <a href="mailto:support@bankingsector.com">
+                        support@bankingsector.com
+                    </a>
+                </p>
+
+                <p>
+                    Phone:
+                    <a href="tel:+919876543210">
+                        +91 98765 43210
+                    </a>
+                </p>
+
+                <p>Location: Chennai, Tamil Nadu</p>
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Banking Sector. All Rights Reserved.</p>
+        </div>
+
+    </footer>
+
+
+    <script>
+        const animatedElements = document.querySelectorAll(
+            ".reveal, .reveal-left, .reveal-right, .section-title"
+        );
+
+        const animationObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.15,
+                rootMargin: "0px 0px -40px 0px"
+            }
+        );
+
+        animatedElements.forEach((element) => {
+            animationObserver.observe(element);
+        });
+    </script>
+
+</body>
+</html>
